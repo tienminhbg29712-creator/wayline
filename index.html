@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Wayline</title>
+  <link rel="stylesheet" href="browser.css">
+  <link rel="stylesheet" href="styles/glass.css">
+  <script src="icons.js" defer></script>
+  <script src="scripts/glass.js" defer></script>
+  <script src="appearance.js" defer></script>
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"><img class="wallpaper-photo" src="assets/blue-hour.jpg" alt=""></div>
+  <header class="chrome">
+    <div class="titlebar">
+        <div class="app-mark" title="Wayline" aria-hidden="true"><span></span><span></span></div>
+        <span class="private-label">Ẩn danh</span>
+        <button class="icon" data-action="sidebar" data-icon="side" title="Thanh bên" aria-label="Thanh bên"></button>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Tab đang mở"></div>
+      <button id="add-tab" class="icon add-tab" data-icon="plus" type="button" title="Tab mới (Ctrl+T)" aria-label="Tab mới"></button>
+        <div class="drag-space"></div>
+        <button class="icon" data-action="palette" data-icon="command" title="Bảng lệnh (Ctrl+K)" aria-label="Bảng lệnh"></button>
+    </div>
+    <div class="toolbar" aria-label="Thanh điều hướng">
+      <div class="navigation">
+        <button class="icon" id="back" data-icon="back" data-action="back" title="Quay lại" aria-label="Quay lại" disabled></button>
+        <button class="icon" id="forward" data-icon="forward" data-action="forward" title="Tiến tới" aria-label="Tiến tới" disabled></button>
+        <button class="icon" id="reload" data-icon="reload" title="Tải lại (Ctrl+R)" aria-label="Tải lại"></button>
+        <button class="icon home" data-icon="home" data-action="home" title="Trang chủ" aria-label="Trang chủ"></button>
+      </div>
+      <form id="address-form" class="address-bar" role="search">
+        <span id="security" class="magnifier" data-icon="search"></span>
+        <input id="address" aria-label="Tìm kiếm hoặc nhập địa chỉ" placeholder="Tìm kiếm hoặc nhập địa chỉ" autocomplete="off" spellcheck="false" maxlength="4096">
+        <button type="button" id="zoom" data-action="reset-zoom" title="Đặt lại thu phóng" hidden></button>
+        <button type="button" class="icon" data-action="copy" data-icon="copy" title="Chép liên kết" aria-label="Chép liên kết"></button>
+        <button type="button" class="icon" id="star" data-action="star" data-icon="star" title="Dấu trang" aria-label="Dấu trang"></button>
+      </form>
+      <div class="toolbar-end">
+        <button type="button" class="icon library-trigger" data-icon="menu" data-action="library" title="Thư viện và cài đặt (Ctrl+H)" aria-label="Thư viện và cài đặt"></button>
+        <!-- Lucian UX/UI Prompt #408 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#408 -->
+        <button type="button" id="account-trigger" class="u408-av account-trigger mock-avatar" title="Tài khoản" aria-label="Tài khoản" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M3 16c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg>
+          <span class="avatar-initials" aria-hidden="true" hidden></span>
+        </button>
+        <div class="window-buttons" aria-label="Điều khiển cửa sổ">
+          <button class="window-button" data-action="minimize" title="Thu nhỏ" aria-label="Thu nhỏ"><span class="glyph min" aria-hidden="true"></span></button>
+          <button id="maximize" class="window-button" data-action="maximize" title="Phóng to" aria-label="Phóng to"><span class="glyph max" aria-hidden="true"></span></button>
+          <button class="window-button close" data-action="close-window" title="Đóng cửa sổ" aria-label="Đóng cửa sổ"><span class="glyph cross" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+    <nav id="bookmarks" hidden aria-label="Dấu trang"></nav>
+    <div class="progress" id="progress" role="progressbar" aria-label="Đang tải trang" aria-hidden="true"><span></span></div>
+  </header>
+  <aside id="rail" hidden>
+    <button class="icon" data-action="history" data-icon="reset" title="Lịch sử"></button>
+    <button class="icon" data-action="bookmarks" data-icon="star" title="Dấu trang"></button>
+    <button class="icon" data-action="downloads" data-icon="download" title="Tải xuống"></button>
+    <button class="icon" data-action="capture" data-icon="image" title="Chụp trang"></button>
+    <button class="icon" data-action="devtools" data-icon="code" title="Công cụ nhà phát triển"></button>
+    <button class="icon" data-action="appearance" data-icon="settings" title="Cài đặt"></button>
+  </aside>
+  <div id="web-frame" class="web-frame" aria-hidden="true" hidden></div>
+  <main id="page-error" class="page-error" hidden>
+    <div class="error-card">
+      <h1>Không thể mở trang</h1>
+      <p id="error-message"></p>
+      <button type="button" data-action="reload">Thử lại</button>
+      <button type="button" data-action="home">Về trang chủ</button>
+    </div>
+  </main>
+</body>
+</html>

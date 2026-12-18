@@ -1,0 +1,77 @@
+<!-- Lucian UX/UI Prompt #436 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#436 -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Thư viện Wayline</title>
+  <link rel="stylesheet" href="browser.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="styles/glass.css">
+  <script src="icons.js" defer></script>
+  <script src="scripts/glass.js" defer></script>
+  <script src="library.js" defer></script>
+</head>
+<body class="library-page">
+  <main>
+    <h1>Thư viện Wayline</h1>
+    <nav aria-label="Thư viện">
+      <button data-section="history">Lịch sử</button>
+      <button data-section="bookmarks">Dấu trang</button>
+      <button data-section="downloads">Tải xuống</button>
+      <button data-section="data">Dữ liệu</button>
+      <button data-section="appearance">Giao diện</button>
+    </nav>
+    <p id="library-status" role="status"></p>
+    <section id="library-list">
+      <div class="library-bar">
+        <input id="library-search" type="search" aria-label="Tìm theo tiêu đề hoặc địa chỉ" placeholder="Tìm theo tiêu đề hoặc địa chỉ">
+        <input id="day" type="date" aria-label="Lọc theo ngày">
+        <button id="clear-history" type="button">Xóa lịch sử</button>
+        <button id="save-bookmark" type="button" hidden>Lưu trang hiện tại</button>
+      </div>
+      <ul id="entries" class="library-entries"></ul>
+      <p id="library-empty" hidden></p>
+    </section>
+    <section id="library-data" hidden>
+      <h2>Bộ nhớ đệm HTTP</h2>
+      <p id="cache-size"></p>
+      <button id="clear-cache">Dọn bộ nhớ đệm</button>
+      <h2>Dữ liệu trang web</h2>
+      <p>Xóa cookie và dữ liệu lưu trên máy của các website có thể khiến bạn phải đăng nhập lại.</p>
+      <button id="clear-sites">Xóa dữ liệu trang web…</button>
+    </section>
+    <section id="library-downloads" hidden>
+      <h2>Tải xuống</h2>
+      <p id="downloads-empty" hidden>Chưa có tập tin nào trong phiên này.</p>
+      <div id="downloads-list" class="downloads-list"></div>
+    </section>
+    <section id="library-appearance" hidden>
+      <h2>Thanh công cụ và khung web</h2>
+      <label>Màu điểm nhấn <select id="chrome-color"><option value="blue">Lam</option><option value="violet">Tím</option><option value="mint">Bạc hà</option><option value="amber">Hổ phách</option></select></label>
+      <label>Lề khung web <select id="web-gap"><option>8</option><option>9</option><option>10</option></select> px</label>
+      <label>Công cụ tìm kiếm <select id="engine"><option>Google</option><option>DuckDuckGo</option><option>Bing</option></select></label>
+      <label>Chế độ <select id="theme"><option value="dark">Kính tối</option><option value="light">Kính sáng</option></select></label>
+      <label><input id="bar" type="checkbox"> Thanh dấu trang · Ctrl+Shift+B</label>
+      <label><input id="sidebar" type="checkbox"> Thanh bên</label>
+      <label><input id="solid-chrome" type="checkbox"> Thanh công cụ nền đặc</label>
+      <label>Trang chủ <input id="home-url" type="url" maxlength="2048" placeholder="https://example.com hoặc để trống"></label>
+      <p>Ảnh nền, độ mờ và độ trong suốt có thể chỉnh ở góc dưới trang Tab mới.</p>
+    </section>
+  </main>
+  <dialog class="ux u436" id="confirm" aria-labelledby="question">
+    <div class="u436-d">
+      <div class="u436-ic" aria-hidden="true"><svg viewBox="0 0 32 32">
+        <g class="doc"><path d="M12.5 -1.5h5l3 3v8h-8z"/></g>
+        <g class="lid"><path d="M5.5 9.5h21M12.5 9V6h7v3"/></g>
+        <g class="bd"><path d="M8 10.5l1.3 14.6a2.4 2.4 0 0 0 2.4 2.2h8.6a2.4 2.4 0 0 0 2.4-2.2L24 10.5M14 14v9m4-9v9"/></g>
+      </svg></div>
+      <h3 id="question">Xóa toàn bộ lịch sử?</h3>
+      <p>Các trang đã truy cập và danh sách tab vừa đóng sẽ bị xóa trên máy này.</p>
+      <div class="u436-bs"><button class="u436-no" autofocus>Hủy</button><button class="u436-ok">Xóa lịch sử</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

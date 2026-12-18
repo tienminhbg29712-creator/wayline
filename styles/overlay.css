@@ -1,0 +1,179 @@
+/* Lucian UX/UI Prompt #046 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#046 */
+/* Lucian UX/UI Prompt #038 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#038 */
+.overlay {
+  background: transparent;
+}
+body {
+  display: grid;
+  place-items: center;
+}
+body.palette {
+  background: #080c244d;
+}
+.u046-pal,
+.u038-menu,
+.overlay .find-bar {
+  color: var(--text);
+  background: var(--panel);
+  backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+.overlay .find-bar {
+  inset: 5px 8px auto;
+  transform: none;
+  max-width: none;
+  animation: panel-in var(--motion);
+}
+.u038-menu {
+  position: absolute;
+  width: 200px;
+  padding: 6px;
+  border-radius: 16px;
+  transform: scale(0.85);
+  opacity: 0;
+  transition:
+    opacity 0.15s var(--ux-ease),
+    transform 0.4s var(--ux-spring);
+}
+.u038-menu.is-open {
+  transform: none;
+  opacity: 1;
+}
+.u038-menu button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  height: 36px;
+  font-size: 14px;
+  padding: 0 12px;
+  border-radius: 10px;
+}
+.u038-menu button:hover,
+.u038-menu button:focus-visible {
+  background: var(--hover);
+}
+.u038-menu button:last-child {
+  color: var(--ux-danger);
+}
+.u046 {
+  width: min(560px, 96vw);
+  height: min(460px, 94vh);
+  animation: panel-in 0.4s var(--curve);
+}
+.u046-pal {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.u046-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 14px 0 18px;
+  border-bottom: 1px solid var(--glass-edge);
+}
+.u046-in {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 15.5px;
+  font-weight: 560;
+}
+.u046-in:focus-visible {
+  outline: none;
+}
+.u046-field:focus-within {
+  box-shadow: inset 0 -2px var(--accent);
+}
+.u046-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 6px 8px;
+}
+.u046-hl {
+  position: absolute;
+  inset: 0 8px auto;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--ux-accent-soft);
+  box-shadow: inset 3px 0 var(--accent);
+  transition:
+    transform 0.4s var(--ux-spring),
+    opacity 0.2s;
+}
+.u046-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.u046-list:empty::after {
+  content: 'Không có kết quả';
+  display: block;
+  padding: 40px;
+  text-align: center;
+}
+.u046-op {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 14px;
+  cursor: pointer;
+  animation: tab-in 0.45s var(--ux-spring) backwards;
+  animation-delay: calc(var(--i) * 28ms);
+}
+.u046-op span:nth-child(2) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.u046-op mark {
+  color: var(--accent);
+  background: none;
+  font-weight: 800;
+}
+.u046-op kbd {
+  margin-left: auto;
+}
+.u046-ic {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: var(--hover);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+.u046-ic svg {
+  width: 16px;
+  height: 16px;
+}
+.u046-foot {
+  padding: 12px 16px;
+  font-size: 12px;
+  border-top: 1px solid var(--glass-edge);
+}
+.suggest .u046 {
+  width: calc(100% - 12px);
+  height: calc(100% - 8px);
+  animation: none;
+}
+.suggest .u046-field,
+.suggest .u046-foot {
+  display: none;
+}
+.suggest .u046-op {
+  animation: none;
+}

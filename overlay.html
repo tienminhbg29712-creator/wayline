@@ -1,0 +1,37 @@
+<!-- Lucian UX/UI Prompt #046 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#046 -->
+<!-- Lucian UX/UI Prompt #038 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#038 -->
+<!doctype html>
+<html lang="vi" class="overlay">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'">
+<link rel="stylesheet" href="browser.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="styles/glass.css">
+<link rel="stylesheet" href="styles/overlay.css">
+<script defer src="icons.js"></script>
+<script defer src="scripts/glass.js"></script>
+<script defer src="scripts/overlay.js"></script>
+<body>
+  <div class="find-bar" id="find" hidden>
+    <span data-icon="search"></span>
+    <input type="search" maxlength="4096" placeholder="Tìm trong trang" aria-label="Tìm trong trang">
+    <span class="find-count" role="status"></span>
+    <button data-icon="up" title="Trước (Shift+Enter)"></button>
+    <button data-icon="down" title="Sau (Enter)"></button>
+    <button data-icon="close" title="Đóng (Esc)"></button>
+  </div>
+  <div class="ux u038-menu" role="menu" id="menu" hidden></div>
+  <div class="ux u046" id="palette" hidden>
+    <div class="u046-pal">
+      <label class="u046-field"><span data-icon="search"></span>
+        <input class="u046-in" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Tìm tab, trang hoặc lệnh" placeholder="Tìm tab, trang hoặc lệnh…" autocomplete="off">
+        <kbd>Esc</kbd>
+      </label>
+      <div class="u046-body">
+        <span class="u046-hl"></span><ul class="u046-list" id="results" role="listbox"></ul>
+      </div>
+      <div class="u046-foot">↑ ↓ &nbsp; Chọn　 ↵ &nbsp; Thực hiện</div>
+    </div>
+  </div>
+</body>
+</html>

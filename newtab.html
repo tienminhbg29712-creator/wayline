@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Tab mới · Wayline</title>
+  <link rel="stylesheet" href="browser.css">
+  <link rel="stylesheet" href="styles/glass.css">
+  <script src="icons.js" defer></script>
+  <script src="scripts/glass.js" defer></script>
+  <script src="appearance.js" defer></script>
+  <script src="newtab.js" defer></script>
+</head>
+<body class="newtab">
+  <div class="wallpaper" aria-hidden="true"><img class="wallpaper-photo" src="assets/blue-hour.jpg" alt=""></div>
+  <main class="newtab-content">
+    <div class="hero">
+      <div class="clock-panel">
+        <span id="date"></span>
+        <time id="clock"></time>
+      </div>
+      <p class="greeting" id="greeting"></p>
+      <form class="home-search" id="home-search" role="search">
+        <span class="magnifier" data-icon="search" aria-hidden="true"></span>
+        <input id="home-query" aria-label="Tìm kiếm trên Google hoặc nhập URL" placeholder="Tìm kiếm trên Google hoặc nhập URL" spellcheck="false" autocomplete="off" maxlength="4096">
+        <button type="submit" data-icon="forward" aria-label="Tìm kiếm" title="Tìm kiếm"></button>
+      </form>
+      <nav id="shortcuts" class="shortcuts" aria-label="Trang truy cập nhanh">
+        <div class="shortcut-item" id="add-item">
+          <button id="add-shortcut" class="shortcut add-shortcut" type="button" aria-haspopup="dialog">
+            <span class="site-icon" data-icon="plus"></span><span>Thêm lối tắt</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </main>
+  <button id="open-settings" class="settings-trigger" type="button" data-icon="settings" title="Tùy chỉnh tab mới" aria-label="Tùy chỉnh tab mới" aria-haspopup="dialog"></button>
+  <dialog id="settings" class="popover settings" aria-labelledby="settings-title">
+    <header class="dialog-header">
+      <h2 id="settings-title">Tùy chỉnh giao diện</h2>
+      <button type="button" class="icon" data-dismiss data-icon="close" aria-label="Đóng cài đặt" autofocus></button>
+    </header>
+    <div id="presets" aria-label="Ảnh nền có sẵn"></div>
+    <button type="button" id="choose-wallpaper" class="picker">
+      <span class="picker-icon" data-icon="image"></span>
+      <span><strong>Chọn ảnh nền</strong><small>JPG, PNG hoặc WebP</small></span>
+      <span class="picker-arrow" data-icon="forward"></span>
+    </button>
+    <input id="wallpaper-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+    <div class="sliders">
+      <label class="slider"><span>Độ mờ kính</span><output id="glass-value"></output><input id="glass" type="range" min="8" max="44"></label>
+      <label class="slider"><span>Bo góc khung</span><output id="radius-value"></output><input id="radius" type="range" min="18" max="20"></label>
+      <label class="slider"><span>Độ mờ nền</span><output for="blur" id="blur-value"></output><input id="blur" type="range" min="0" max="32"></label>
+      <label class="slider"><span>Độ tối lớp phủ</span><output for="dim" id="dim-value"></output><input id="dim" type="range" min="0" max="75"></label>
+      <label class="slider"><span>Độ trong suốt của kính</span><output for="opacity" id="opacity-value"></output><input id="opacity" type="range" min="10" max="85"></label>
+    </div>
+    <div class="switches"><label><input id="show-bar" type="checkbox"> Dấu trang</label><label><input id="light" type="checkbox"> Kính sáng</label></div>
+    <p id="wallpaper-status" class="status" role="status" hidden></p>
+    <button type="button" id="reset-wallpaper" class="quiet-button"><span data-icon="reset"></span>Khôi phục nền mặc định</button>
+  </dialog>
+  <dialog id="shortcut-dialog" class="popover shortcut-dialog" aria-labelledby="shortcut-title">
+    <header class="dialog-header">
+      <h2 id="shortcut-title">Thêm lối tắt</h2>
+      <button type="button" class="icon" data-dismiss data-icon="close" aria-label="Đóng biểu mẫu"></button>
+    </header>
+    <form id="shortcut-form" class="shortcut-form">
+      <label>Tên trang<input id="shortcut-name" type="text" maxlength="48" placeholder="Ví dụ: Thư viện" required autofocus></label>
+      <label>Địa chỉ web<input id="shortcut-url" type="text" inputmode="url" maxlength="2048" placeholder="example.com" spellcheck="false" required></label>
+      <div class="dialog-actions">
+        <button type="button" class="quiet-button" data-dismiss>Hủy</button>
+        <button type="submit" class="primary-button">Thêm lối tắt</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
